@@ -1,0 +1,11 @@
+# R Memo's Deskbar item. Installed as data/user_launch/rmemo-tray: read by
+# the user's launch_daemon at each login for a package in /system/packages.
+# It puts the item into the Deskbar only when it was turned on with "Show in
+# Deskbar" in R Memo's menu (~/config/settings/RMemo/tray says "on"), and
+# only if Deskbar has not restored it by itself.
+target desktop {
+	job x-vnd.RMemo-tray {
+		launch /boot/system/apps/RMemoTray --login
+		no_safemode
+	}
+}
