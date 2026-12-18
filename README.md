@@ -38,7 +38,7 @@ curl -fsSL https://raw.githubusercontent.com/rainygirl/renkuos-rappmarket/main/i
 ./install.sh
 ```
 
-This compiles it, puts the binary in `~/config/non-packaged/apps/`, adds it to **Deskbar → Applications**, and puts a link on the Desktop.
+This compiles R Memo and its Deskbar item (`RMemoTray`), puts both in `~/config/non-packaged/apps/`, adds R Memo to **Deskbar → Applications**, and puts a link on the Desktop.
 
 ```sh
 ./install.sh --build-only   # compile in place, install nothing
@@ -53,10 +53,30 @@ This compiles it, puts the binary in `~/config/non-packaged/apps/`, adds it to *
 - **`+` makes a new note**, cascaded down-right of the current one.
 - **`×` throws the note away.** If it has anything written on it you are asked first.
 - **Closing the last note quits the application**, and launching with nothing saved opens one empty note.
+- **The swatch menu** (or a secondary click on the header) also has **Search notes…** and **Show in Deskbar**.
+
+## Searching
+
+![The search window, with the match selected in its note](screenshots/search.png)
+
+- **Alt-F** in any note opens the search window. The list of notes narrows as you type; it looks in the whole text of every note, and each row shows the note's first line and the line the match is on.
+- Case is ignored in every script (`éclair` finds `ÉCLAIR`, `жёлтый` finds `Жёлтый`), and Korean, Japanese and Chinese are found as typed.
+- **↑ ↓** move through the list, **Return** (or a double click) brings that note to the front with the match selected, and **Alt-G** in the note selects the next match. Text selected in a note when you press Alt-F becomes the search.
+- **Escape** closes the search window.
+
+## Deskbar item
+
+![The Deskbar item and its menu](screenshots/deskbar.png)
+
+**Show in Deskbar** in the swatch menu puts a small note into the Deskbar tray; it is off until you turn it on.
+
+- **Click it for a new note.** A running R Memo just opens one; otherwise R Memo starts with it. There is never a second copy.
+- **A secondary click opens its menu:** New note, Search notes…, Remove from Deskbar.
+- The choice is kept in `~/config/settings/RMemo/tray`, and the item comes back after a restart. From a Terminal, `RMemoTray` (it lies next to R Memo) adds it and `RMemoTray --remove` takes it away.
 
 Notes are saved on quit to `~/config/settings/RMemo/notes` and restored with their text, position, size and colour.
 
-The colour menu, the confirmation dialog and the button tooltips follow the system language: English, Korean, Japanese, Simplified and Traditional Chinese, Russian, Turkish, Indonesian, Polish, Hungarian, German, French, Italian, Spanish and Vietnamese.
+The menus, the search window, the Deskbar item, the confirmation dialog and the button tooltips follow the system language: English, Korean, Japanese, Simplified and Traditional Chinese, Russian, Turkish, Indonesian, Polish, Hungarian, German, French, Italian, Spanish and Vietnamese.
 
 ## License
 

@@ -1,0 +1,25 @@
+resource app_signature "application/x-vnd.RMemo-Tray";
+
+/* Puts R Memo's item into the Deskbar and quits; the item itself runs inside
+   Deskbar. A background app: it has no window and no place in the Deskbar's
+   list of running applications. */
+resource app_flags B_SINGLE_LAUNCH | B_BACKGROUND_APP;
+
+resource app_version {
+	major  = 1,
+	middle = 1,
+	minor  = 0,
+	variety = B_APPV_FINAL,
+	internal = 0,
+	short_info = "R Memo Deskbar item",
+	long_info  = "A new R Memo note from the Deskbar."
+};
+
+/* R Memo */
+resource(101, "BEOS:ICON") #'VICN' array {
+	$"6E6369660501FAE282FF01AF9E5BFF01786C3EFF01C4963CFF016E541EFF080A"
+	$"0422354047405522430A045E355E43405540470A0440235E35404722350A043D"
+	$"2A533751383B2B0A04382D4D3A4C3B362E0A043230483D463E31310A042D343B"
+	$"3C3A3D2B350A0442274D2E4B2F4028050A010100000A020101000A000102000A"
+	$"030403040506000A04010700"
+};
